@@ -196,6 +196,20 @@ html {
   --vp-custom-block-icon-color: var(--vp-c-brand-1);
 }
 
+.vp-doc .custom-block.example {
+  --vp-custom-block-icon: url("/icons/callouts/flask-conical.svg");
+  --vp-custom-block-icon-color: #6941a5;
+  --example-bg: #f5efff;
+  color: var(--vp-c-text-1);
+  border-inline-start: 3px solid var(--vp-custom-block-icon-color);
+  background-color: var(--example-bg);
+}
+
+.dark .vp-doc .custom-block.example {
+  --vp-custom-block-icon-color: #cbb0ff;
+  --example-bg: #2b223d;
+}
+
 .vp-doc .custom-block.warning,
 .vp-doc .custom-block.caution {
   --vp-custom-block-icon: url("/icons/callouts/alert-triangle.svg");
