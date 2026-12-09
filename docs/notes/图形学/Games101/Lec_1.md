@@ -511,12 +511,12 @@ y \\
 ex：先在 x 轴上平移1个单位，再旋转45度。
 
 $$\mathbf{T} = \begin{bmatrix}
-1 & 0 & 1 \\
-0 & 1 & 0 \\
-0 & 0 & 1
-\end{bmatrix} \begin{bmatrix}
 \cos 45^\circ & -\sin 45^\circ & 0 \\
 \sin 45^\circ & \cos 45^\circ & 0 \\ 
+0 & 0 & 1
+\end{bmatrix} \begin{bmatrix}
+1 & 0 & 1 \\
+0 & 1 & 0 \\
 0 & 0 & 1
 \end{bmatrix} = \begin{bmatrix}
 \frac{\sqrt{2}}{2} & -\frac{\sqrt{2}}{2} & 1 \\
