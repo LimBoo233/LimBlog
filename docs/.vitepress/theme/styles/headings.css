@@ -16,6 +16,11 @@
   font-family: var(--vp-font-family-heading);
 }
 
+/* Keep VitePress heading links, but hide the redundant # on h2–h6. */
+.vp-doc :is(h2, h3, h4, h5, h6) .header-anchor::before {
+  content: none;
+}
+
 .VPDoc h1 {
   font-size: 2.3rem;
   font-weight: 700;
