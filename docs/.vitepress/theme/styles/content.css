@@ -90,6 +90,36 @@ html {
 .vp-doc :is(pre, code, kbd, samp) { font-family: var(--reader-font-code, var(--vp-font-family-mono)); }
 .vp-doc div[class*='language-'] :is(pre, code) { font-family: var(--reader-font-code, var(--vp-font-family-mono)); }
 
+/* Markdown 正文排版 */
+.VPDoc .vp-doc {
+  --reader-prose-line-height: 1.7;
+  --reader-prose-letter-spacing: 0.01em;
+  --reader-paragraph-margin: 1em;
+}
+
+.VPDoc .vp-doc > :is(p, ul, ol),
+.VPDoc .vp-doc :is(blockquote, .custom-block) > :is(p, ul, ol),
+.VPDoc .vp-doc li > p {
+  line-height: var(--reader-prose-line-height);
+  letter-spacing: var(--reader-prose-letter-spacing);
+}
+
+.VPDoc .vp-doc > p {
+  margin-block: var(--reader-paragraph-margin);
+}
+
+.VPDoc .vp-doc :is(ul, ol) > li + li {
+  margin-top: 0.35em;
+}
+
+.VPDoc .vp-doc li > p {
+  margin-block: 0.5em;
+}
+
+.VPDoc .vp-doc :is(code, kbd, samp, mjx-container) {
+  letter-spacing: normal;
+}
+
 /* Default theme inline code: plain neutral style for readability */
 :root:not([data-palette]) .vp-doc :not(pre) > code {
   background-color: rgba(27, 31, 35, 0.05);
