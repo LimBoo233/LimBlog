@@ -7,6 +7,8 @@ import { MermaidMarkdown, MermaidPlugin } from "vitepress-plugin-mermaid";
 import { RSSOptions, RssPlugin } from "vitepress-plugin-rss";
 // 引入自动生成的侧边栏配置
 import { sidebar } from "./sidebar-config";
+import { restorePaletteScript } from "./theme/utils/palette.js";
+import { codeThemes, rosePineCodeThemes } from "./theme/utils/rose-pine-highlight";
 
 const baseUrl = "https://limboo233.top";
 const RSS: RSSOptions = {
@@ -26,6 +28,7 @@ export default defineConfig({
   lang: "zh-CN", // 设置语言
 
   head: [
+    ["script", {}, restorePaletteScript],
     ["link", { rel: "icon", href: "/images/favicon2.PNG" }],
     [
       "link",
@@ -72,9 +75,9 @@ export default defineConfig({
   markdown: {
     lineNumbers: true, // 显示行号
     math: true, // 启用数学公式支持
-    theme: {
-      dark: "material-theme-ocean",
-      light: "catppuccin-latte",
+    theme: codeThemes,
+    async shikiSetup(shiki) {
+      await shiki.loadTheme(...rosePineCodeThemes);
     },
 
     config: (md) => {

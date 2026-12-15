@@ -1,13 +1,16 @@
 <template>
   <div class="palette-wrapper">
-    <div class="palette-switch" role="group" aria-label="Color palette">
+    <div class="palette-switch" role="group" aria-label="主题配色">
       <button
+        v-for="option in palettes"
+        :key="option.id"
         type="button"
-        :class="['palette-chip', { active: palette === 'default' }]"
-        @click="setPalette('default')"
-        :aria-pressed="palette === 'default'"
+        class="palette-chip"
+        :aria-pressed="palette === option.id"
+        @click="setPalette(option.id)"
       >
-        <span class="palette-swatch" aria-hidden="true"></span> 默认 · 翠绿
+        <span class="palette-swatch" :style="{ background: option.swatch }" aria-hidden="true"></span>
+        {{ option.label }}
       </button>
     </div>
   </div>
@@ -15,31 +18,37 @@
 
 <script setup>
 import { onMounted, ref } from 'vue'
+import { paletteStorageKey, rosePinePalette } from '../utils/palette'
 
-const storageKey = 'vp-color-palette'
+const palettes = [
+  { id: 'default', label: '默认 · 翠绿', swatch: '#3eaf7c' },
+  { id: rosePinePalette, label: 'Rosé Pine', swatch: 'linear-gradient(135deg, #c4a7e7 50%, #ebbcba 50%)' },
+]
 const palette = ref('default')
 
-const applyPalette = (value) => {
+const setPalette = (value) => {
   const root = document.documentElement
   palette.value = value
 
   if (value === 'default') {
-    root.removeAttribute('data-palette')
-    localStorage.removeItem(storageKey)
+    delete root.dataset.palette
   } else {
-    root.setAttribute('data-palette', value)
-    localStorage.setItem(storageKey, value)
+    root.dataset.palette = value
+  }
+
+  try {
+    if (value === 'default') {
+      localStorage.removeItem(paletteStorageKey)
+    } else {
+      localStorage.setItem(paletteStorageKey, value)
+    }
+  } catch {
+    // The palette still applies for this visit if storage is unavailable.
   }
 }
 
-const setPalette = (value) => {
-  if (value === palette.value) return
-  applyPalette(value)
-}
-
 onMounted(() => {
-  const saved = localStorage.getItem(storageKey)
-  applyPalette(saved === 'default' ? 'default' : 'default')
+  palette.value = document.documentElement.dataset.palette === rosePinePalette ? rosePinePalette : 'default'
 })
 </script>
 
@@ -53,16 +62,10 @@ onMounted(() => {
 
 .palette-switch {
   display: inline-flex;
+  flex-wrap: wrap;
   gap: 6px;
   align-items: center;
   padding: 4px 8px;
-}
-
-.palette-credit {
-  font-size: 0.9rem;
-  color: var(--vp-c-text-3);
-  margin: 0;
-  text-align: center;
 }
 
 .palette-chip {
@@ -82,15 +85,20 @@ onMounted(() => {
     border-color var(--transition-base, 0.2s);
 }
 
-.palette-swatch { width: 12px; height: 12px; border-radius: 50%; background: var(--vp-c-brand-1); }
+.palette-swatch { width: 12px; height: 12px; border-radius: 50%; }
 
 .palette-chip:hover {
   background-color: var(--vp-c-bg-soft, rgba(0, 0, 0, 0.04));
 }
 
-.palette-chip.active {
+.palette-chip[aria-pressed='true'] {
   background-color: var(--vp-c-brand-soft, rgba(136, 192, 208, 0.14));
-  color: var(--vp-c-brand, #88c0d0);
+  color: var(--vp-c-brand-1);
   border-color: currentColor;
+}
+
+.palette-chip:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 3px;
 }
 </style>

@@ -1,8 +1,215 @@
-/* Palette-specific overrides layered on top of the built-in light/dark scheme.
-   Palette is chosen via data-palette on <html> and respects the .dark class. */
+/* Based on MarkText's Rosé Pine Dawn and Rosé Pine themes.
+   https://github.com/marktext/marktext/tree/develop/packages/desktop/src/renderer/src/assets/themes */
+:root[data-palette='rose-pine'] {
+  --vp-c-bg: #faf4ed;
+  --vp-c-bg-alt: #f6eee7;
+  --vp-c-bg-elv: #f2e9e1;
+  --vp-c-bg-soft: #f2e9e1;
+  --vp-c-text-1: #575279;
+  --vp-c-text-2: #797593;
+  --vp-c-text-3: #9893a5;
+  --vp-c-border: #e0d6cd;
+  --vp-c-divider: #e0d6cd;
+  --vp-c-gutter: var(--vp-c-divider);
 
-/* 
-   To add a new palette:
-   1. Define your variables under :root[data-palette='your-palette-name']
-   2. Add a button in ThemePaletteSwitch.vue to set the palette to 'your-palette-name'
-*/
+  --vp-c-brand-1: #907aa9;
+  --vp-c-brand-2: #d7827e;
+  --vp-c-brand-3: #907aa9;
+  --vp-c-brand-soft: rgb(144 122 169 / 10%);
+  --vp-c-default-soft: rgb(87 82 121 / 10%);
+  --vp-c-important-1: var(--vp-c-brand-1);
+  --vp-c-important-soft: var(--vp-c-brand-soft);
+  --vp-c-warning-1: #ea9d34;
+  --vp-c-warning-soft: rgb(234 157 52 / 12%);
+  --vp-c-danger-1: #b4637a;
+  --vp-c-danger-soft: rgb(180 99 122 / 10%);
+
+  --vp-code-block-bg: #f2e9e1;
+  --vp-code-color: var(--vp-c-text-1);
+  --vp-code-bg: var(--vp-code-block-bg);
+  --vp-code-link-color: var(--rose-pine-link);
+  --vp-code-link-hover-color: var(--rose-pine-link);
+  --vp-code-line-highlight-color: var(--vp-c-brand-soft);
+  --vp-nav-bg-color: var(--vp-c-bg);
+  --vp-divider-color: var(--vp-c-divider);
+  --vp-list-marker-color: var(--vp-c-brand-1);
+  --rose-pine-selection: rgb(242 233 222 / 80%);
+  --rose-pine-button-text: #fff;
+  --rose-pine-link: #286983;
+  --rose-pine-quote-border: #9893a5;
+  --rose-pine-alert-note: #286983;
+  --rose-pine-alert-tip: #38665c;
+  --rose-pine-alert-important: #6f528a;
+  --rose-pine-alert-warning: #875812;
+  --rose-pine-alert-caution: #a03e5d;
+  --rose-pine-alert-example: #83466f;
+  --rose-pine-h1: #907aa9;
+  --rose-pine-h2: #d7827e;
+  --rose-pine-h3: #ea9d34;
+  --rose-pine-h4: #286983;
+  --rose-pine-h5: #56949f;
+  --rose-pine-h6: #b4637a;
+  --vp-button-brand-text: var(--rose-pine-button-text);
+  --vp-button-brand-hover-text: var(--rose-pine-button-text);
+  --vp-button-brand-active-text: var(--rose-pine-button-text);
+  --vp-button-brand-active-bg: #7a6591;
+}
+
+/* Rosé Pine Main */
+:root[data-palette='rose-pine'].dark {
+  --vp-c-bg: #191724;
+  --vp-c-bg-alt: #161421;
+  --vp-c-bg-elv: #26233a;
+  --vp-c-bg-soft: #1f1d2e;
+  --vp-c-text-1: #e0def4;
+  --vp-c-text-2: #908caa;
+  --vp-c-text-3: #6e6a86;
+  --vp-c-border: #403d52;
+  --vp-c-divider: #26233a;
+
+  --vp-c-brand-1: #c4a7e7;
+  --vp-c-brand-2: #ebbcba;
+  --vp-c-brand-3: #c4a7e7;
+  --vp-c-brand-soft: rgb(196 167 231 / 10%);
+  --vp-c-default-soft: rgb(224 222 244 / 10%);
+  --vp-c-warning-1: #f6c177;
+  --vp-c-warning-soft: rgb(246 193 119 / 12%);
+  --vp-c-danger-1: #eb6f92;
+  --vp-c-danger-soft: rgb(235 111 146 / 12%);
+
+  --vp-code-block-bg: #1f1d2e;
+  --rose-pine-selection: rgb(38 35 53 / 80%);
+  --rose-pine-button-text: #191724;
+  --rose-pine-link: #9ccfd8;
+  --rose-pine-quote-border: #746e8e;
+  --rose-pine-alert-note: #9ccfd8;
+  --rose-pine-alert-tip: #9dc7b3;
+  --rose-pine-alert-important: #c4a7e7;
+  --rose-pine-alert-warning: #f6c177;
+  --rose-pine-alert-caution: #eb6f92;
+  --rose-pine-alert-example: #e0acd2;
+  --rose-pine-h1: #c4a7e7;
+  --rose-pine-h2: #ebbcba;
+  --rose-pine-h3: #f6c177;
+  --rose-pine-h4: #9ccfd8;
+  --rose-pine-h5: #31748f;
+  --rose-pine-h6: #eb6f92;
+  --vp-button-brand-active-bg: #a88fc2;
+}
+
+/* Keep each article heading and its existing ornament in the same hue. */
+:root[data-palette='rose-pine'] .VPDoc .vp-doc {
+  h1 { --rose-pine-heading: var(--rose-pine-h1); }
+  h2 { --rose-pine-heading: var(--rose-pine-h2); }
+  h3 { --rose-pine-heading: var(--rose-pine-h3); }
+  h4 { --rose-pine-heading: var(--rose-pine-h4); }
+  h5 { --rose-pine-heading: var(--rose-pine-h5); }
+  h6 { --rose-pine-heading: var(--rose-pine-h6); }
+
+  :is(h1, h2, h3, h4, h5, h6),
+  :is(h1, h2, h3, h4, h5, h6) > code {
+    color: var(--rose-pine-heading);
+  }
+
+  h1::after {
+    background: currentColor;
+  }
+
+  h2 {
+    border-top-color: color-mix(in srgb, currentColor 24%, transparent);
+  }
+
+  :is(h2, h4)::before {
+    color: inherit;
+  }
+
+  h3 {
+    border-left-color: color-mix(in srgb, currentColor 55%, transparent);
+  }
+
+  h3::before {
+    background: linear-gradient(currentColor, transparent);
+  }
+}
+
+:root[data-palette='rose-pine'] body::before {
+  background-color: color-mix(in srgb, var(--vp-c-bg) 96%, transparent);
+}
+
+:root[data-palette='rose-pine'] ::selection {
+  color: var(--vp-c-text-1);
+  background-color: var(--rose-pine-selection);
+}
+
+:root[data-palette='rose-pine'] .vp-doc blockquote {
+  background: var(--vp-c-bg-soft);
+  border: 0;
+  border-inline-start: 3px solid var(--rose-pine-quote-border);
+  color: var(--vp-c-text-1);
+  padding-inline-start: 2.75rem;
+
+  &::before {
+    top: 0.7rem;
+    left: auto;
+    inset-inline-start: 0.8rem;
+    color: var(--rose-pine-quote-border);
+    font-family: var(--vp-font-family-heading);
+    font-size: 2rem;
+    line-height: 1;
+    opacity: 1;
+  }
+
+  strong {
+    color: inherit;
+  }
+
+  code {
+    background-color: var(--vp-c-bg);
+  }
+}
+
+:root[data-palette='rose-pine'] .vp-doc a {
+  color: var(--rose-pine-link);
+}
+
+:root[data-palette='rose-pine'] .vp-doc .github-alert {
+  --alert-accent: var(--rose-pine-alert-note);
+  --alert-tint: 11%;
+  --vp-custom-block-icon-color: var(--alert-accent);
+  background-color: color-mix(in srgb, var(--alert-accent) var(--alert-tint), var(--vp-c-bg));
+  border-color: color-mix(in srgb, var(--alert-accent) 32%, var(--vp-c-bg));
+  border-inline-start: 3px solid var(--alert-accent);
+  color: var(--vp-c-text-1);
+
+  &.tip { --alert-accent: var(--rose-pine-alert-tip); }
+  &.important { --alert-accent: var(--rose-pine-alert-important); }
+  &.warning { --alert-accent: var(--rose-pine-alert-warning); }
+  &.caution { --alert-accent: var(--rose-pine-alert-caution); }
+
+  &.example {
+    --alert-accent: var(--rose-pine-alert-example);
+    --alert-tint: 12%;
+    background-color: color-mix(in srgb, var(--alert-accent) var(--alert-tint), transparent);
+  }
+
+  > .custom-block-title {
+    color: var(--alert-accent);
+  }
+
+  :not(pre) > code {
+    background-color: var(--vp-c-bg);
+    color: var(--vp-c-text-1);
+  }
+
+  a > code {
+    color: var(--rose-pine-link);
+  }
+}
+
+:root[data-palette='rose-pine'] .vp-code span {
+  color: var(--shiki-rose-pine-dawn, inherit);
+}
+
+:root[data-palette='rose-pine'].dark .vp-code span {
+  color: var(--shiki-rose-pine-dark, inherit);
+}
