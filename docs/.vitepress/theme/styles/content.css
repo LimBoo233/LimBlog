@@ -120,6 +120,18 @@ html {
   letter-spacing: normal;
 }
 
+.vp-doc mark {
+  padding-inline: 0.14em;
+  border-radius: 0.2em;
+  background-color: var(--reader-mark-bg, #f8e5a1);
+  color: inherit;
+  box-decoration-break: clone;
+}
+
+.dark .vp-doc mark {
+  background-color: var(--reader-mark-bg, #5b4629);
+}
+
 /* Default theme inline code: plain neutral style for readability */
 :root:not([data-palette]) .vp-doc :not(pre) > code {
   background-color: rgba(27, 31, 35, 0.05);

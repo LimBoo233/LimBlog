@@ -33,6 +33,7 @@
   --vp-nav-bg-color: var(--vp-c-bg);
   --vp-divider-color: var(--vp-c-divider);
   --vp-list-marker-color: var(--vp-c-brand-1);
+  --reader-mark-bg: #f3dfb9;
   --rose-pine-selection: rgb(242 233 222 / 80%);
   --rose-pine-button-text: #fff;
   --rose-pine-link: #286983;
@@ -78,6 +79,7 @@
   --vp-c-danger-soft: rgb(235 111 146 / 12%);
 
   --vp-code-block-bg: #1f1d2e;
+  --reader-mark-bg: #513d3b;
   --rose-pine-selection: rgb(38 35 53 / 80%);
   --rose-pine-button-text: #191724;
   --rose-pine-link: #9ccfd8;
