@@ -34,6 +34,47 @@
   background-color: transparent !important;
 }
 
+.labs-nav-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  vertical-align: middle;
+}
+
+.labs-nav-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background-color: var(--vp-c-brand-soft);
+}
+
+.labs-nav-icon::before {
+  content: '';
+  width: 20px;
+  height: 20px;
+  background-color: currentColor;
+  -webkit-mask: url('/icons/callouts/flask-conical.svg') center / contain no-repeat;
+  mask: url('/icons/callouts/flask-conical.svg') center / contain no-repeat;
+}
+
+.VPNavBarMenuLink:is(:hover, :focus-visible, .active) .labs-nav-icon,
+.VPNavScreenMenuLink:is(:hover, :focus-visible) .labs-nav-icon {
+  border-color: currentColor;
+}
+
+/* Keep the accessible link name on desktop and display it in the mobile menu. */
+.VPNavBarMenuLink .labs-nav-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* --- 移动端菜单屏幕样式 --- */
 .VPNavScreen {
   background: var(--vp-nav-bg-color, rgba(255, 255, 255, 0.95)) !important;

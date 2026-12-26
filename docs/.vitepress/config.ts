@@ -174,7 +174,10 @@ export default defineConfig({
     // 顶部导航栏
     nav: [
       { text: "首页", link: "/" },
-      { text: "Labs", link: "/Labs" },
+      {
+        text: '<span class="labs-nav-entry" title="Labs · 实验室"><span class="labs-nav-icon" aria-hidden="true"></span><span class="labs-nav-label">Labs</span></span>',
+        link: "/Labs",
+      },
     ],
 
     // markdown 右侧目录信息
