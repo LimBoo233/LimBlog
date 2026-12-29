@@ -1,5 +1,4 @@
 <template>
-  <div class="palette-wrapper">
     <div class="palette-switch" role="group" aria-label="主题配色">
       <button
         v-for="option in palettes"
@@ -13,7 +12,6 @@
         {{ option.label }}
       </button>
     </div>
-  </div>
 </template>
 
 <script setup>
@@ -53,39 +51,31 @@ onMounted(() => {
 </script>
 
 <style scoped>
-.palette-wrapper {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-}
-
 .palette-switch {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  align-items: center;
-  padding: 4px 8px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
 }
 
 .palette-chip {
   display: inline-flex;
+  justify-content: center;
   align-items: center;
   gap: 8px;
-  min-height: 40px;
-  border: 1px solid var(--vp-c-border, #d8dee9);
+  min-height: 46px;
+  border: 1px solid var(--vp-c-divider);
   background: transparent;
   color: inherit;
   font-size: 13px;
-  padding: 6px 10px;
-  border-radius: 999px;
+  padding: 6px;
+  border-radius: 9px;
   cursor: pointer;
   transition: background-color var(--transition-base, 0.2s),
     color var(--transition-base, 0.2s),
     border-color var(--transition-base, 0.2s);
 }
 
-.palette-swatch { width: 12px; height: 12px; border-radius: 50%; }
+.palette-swatch { width: 16px; height: 16px; border-radius: 50%; }
 
 .palette-chip:hover {
   background-color: var(--vp-c-bg-soft, rgba(0, 0, 0, 0.04));
@@ -93,8 +83,8 @@ onMounted(() => {
 
 .palette-chip[aria-pressed='true'] {
   background-color: var(--vp-c-brand-soft, rgba(136, 192, 208, 0.14));
-  color: var(--vp-c-brand-1);
-  border-color: currentColor;
+  font-weight: 600;
+  border-color: var(--vp-c-brand-1);
 }
 
 .palette-chip:focus-visible {

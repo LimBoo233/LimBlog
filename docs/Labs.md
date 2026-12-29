@@ -34,11 +34,9 @@ sidebar: false
   <section class="labs-section" id="reading" aria-labelledby="reading-title">
     <div class="labs-section-heading">
       <div><p class="labs-eyebrow">01 / MAKE IT YOURS</p><h2 class="section-title" id="reading-title">外观与阅读</h2></div>
-      <p>边调整，边感受文字的变化。</p>
+      <p>设置自动保存在当前浏览器</p>
     </div>
-    <div class="lab-feature">
-      <FontSettings><template #appearance><ThemePaletteSwitch /></template></FontSettings>
-    </div>
+    <FontSettings><template #appearance><ThemePaletteSwitch /></template></FontSettings>
   </section>
 
   <section class="labs-section" id="friends" aria-labelledby="friends-title">

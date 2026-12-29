@@ -1,9 +1,9 @@
-# Codex 简易使用
+# Codex
 
 > [!WARNING]
 > 已经完全过时了，之后打算改改，或者彻底删除
 
-## 安装
+## CLI 的安装
 
 **前置**
 
@@ -64,12 +64,6 @@ brew install --cask codex
 ```bash
 /log out
 ```
-## 选择模型
-
-**指令：`/model`**
-
-可以选择使用的模型，以及 Reasoning Level（推理水平）。
-
 ## 项目初始化
 
 **指令：`/init`**
@@ -94,66 +88,8 @@ Codex 会通读当前目录下的项目，并自动生成 `AGENTS.md` 将相关�
 
   当你重新开启 Codex 时，可以使用这个指令选择回复先前的对话。
 
-## 运行权限
+## Windows Work 无法连接桌面执行器
 
-**指令：`/approvals`**
+Windows 使用 Clash 时，普通聊天和 Cloud Work 正常，但 Local Work 可能提示无法连接桌面执行器，或发送后报 `Hmm...something seems to have gone wrong.`，导致 `@Computer` 无法使用。
 
-用于调整 AI 的修改权限，权限等级：
-
-- Read Only：所有操作都需要批准
-- Auto：只有敏感操作需要批准
-- Full Access：无需批准，AI 可自由执行命令
-
-## MCP
-
-找到 codex 配置文件（ex: `C:\Users\Megumin\.codex\config.toml`），在里面填入要的 MCP server。当然也可让 codex 代劳。
-
-可通过 `/mcp` 指令查看已有 MCP 配置。
-
-## 创建简单命令
-
-在 codex 安装目录下创建 `prompts` 文件夹，在其中创建 `.md` 文件并编写提示词，文件名即为命令名。
-
-::: code-group
-
-```markdown
----
-description: 专门用于优化 Unity C# 脚本，关注内存和帧率
----
-
-# Role
-你是一位拥有 10 年经验的 Unity 引擎架构师，精通 Unity 6 和 C# 高级特性。
-
-# Goal
-分析用户提供的代码，并提供优化后的版本。
-
-# Rules
-1. **GC Alloc 零容忍**：严查 `Update` 循环中的 `new` 对象、字符串拼接、LINQ 使用。
-2. **Unity API 检查**：
-   - 检查是否使用了低效的 API (如 GameObject.Find)。
-   - 推荐使用 Hash ID (Animator.StringToHash) 代替字符串比较。
-3. **格式**：
-   - 先指出 3 个最严重的性能问题。
-   - 然后提供完整的、优化后的代码块。
-   - 代码中必须包含中文注释解释优化原因。
-
-# Context
-用户正在开发一款高性能游戏，请以严苛的标准进行代码审查。
-```
-
-```markdown
----
-name: refactor
-description: 重构代码
-arguments: 
-  - name: lang
-    required: true
-  - name: code
-    required: true
----
-
-# Task
-You are a {{lang}} expert. 
-Please refactor the following code to follow best practices for {{lang}}:
-
-```
+在 `%USERPROFILE%\.codex\config.toml` 的 `[features]` 段加入 `respect_system_proxy = true` 后重启，曾成功一次，随后复发。**尚未找到稳定解决方案。可以尝试开启 TUN 模式。**

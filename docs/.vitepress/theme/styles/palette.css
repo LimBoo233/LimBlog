@@ -100,7 +100,7 @@
 }
 
 /* Keep each article heading and its existing ornament in the same hue. */
-:root[data-palette='rose-pine'] .VPDoc .vp-doc {
+:root[data-palette='rose-pine'] :is(.VPDoc, .font-preview) .vp-doc {
   h1 { --rose-pine-heading: var(--rose-pine-h1); }
   h2 { --rose-pine-heading: var(--rose-pine-h2); }
   h3 { --rose-pine-heading: var(--rose-pine-h3); }
